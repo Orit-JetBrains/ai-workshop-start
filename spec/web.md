@@ -15,8 +15,9 @@ Prints the address; it only listens on **127.0.0.1**. `GITHUB_TOKEN` works as fo
   each one, `<word> · <N> skills`, the wordless group shown as `other` and last; a label, not something
   to choose. A repository whose skills make **one** group shows no word at all
 - A group the filter **empties** is hidden with its skills, word and count: never a word with nothing under it
-- The **top bar**: the field and *Scan* on the **left**, the **filter** on the **right**. Both are *always* shown,
-  before a scan too, and stay on screen while the list scrolls
+- The **top bar**: a **JetBrains Air** brand mark on the **left**, then the field and *Scan*, then the
+  **filter** on the **right**. The field and the filter are *always* shown, before a scan too, and
+  stay on screen while the list scrolls; the brand mark never changes
 - The filter narrows the list to the skills whose **name** or **description** contains the query,
   case-insensitively; `<matched> of <all>` beside it, once there is a list. Emptying it restores the
   list; a scan empties it
