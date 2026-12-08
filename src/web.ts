@@ -127,13 +127,16 @@ const PAGE = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skill Atlas</title>
+<title>Skill Atlas · JetBrains Air</title>
 <style>
   :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
   body { margin: 0; display: grid; grid-template-rows: auto 1fr; height: 100vh; }
-  /* The top bar: the scan field on the left, the filter on the right. Both stay on screen whatever
-     the list below shows, and only the list scrolls. */
-  header { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; padding: .75rem 1rem; border-bottom: 1px solid #8884; }
+  /* The top bar: the JetBrains Air brand mark, then the scan field, then the filter on the right.
+     All three stay on screen whatever the list below shows, and only the list scrolls. */
+  header { display: grid; grid-template-columns: auto 2fr 1fr; align-items: center; gap: 1rem; padding: .75rem 1rem; border-bottom: 1px solid #8884; }
+  .brand { display: flex; align-items: center; gap: .5rem; font-weight: 600; white-space: nowrap; }
+  .brand-mark { display: inline-flex; align-items: center; justify-content: center; min-width: 1.7rem; height: 1.7rem; padding: 0 .4rem; border-radius: 7px; background: linear-gradient(135deg, #0b63f6, #7b2ff7); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .02em; }
+  .brand-name { font-size: .95rem; opacity: .85; }
   form { display: flex; gap: .5rem; min-width: 0; }
   form input { flex: 1; min-width: 0; font: inherit; padding: .4rem .6rem; }
   form button { font: inherit; padding: .4rem 1rem; }
@@ -162,6 +165,7 @@ const PAGE = `<!doctype html>
 </head>
 <body>
 <header>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">Air</span><span class="brand-name">JetBrains Air</span></div>
   <form id="scan">
     <input id="repo" name="repo" placeholder="https://github.com/owner/repo, https://github.com/owner or a local directory" aria-label="Repository" required>
     <button>Scan</button>

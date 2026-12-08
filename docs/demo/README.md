@@ -18,6 +18,16 @@ What it shows, in order:
 5. **A skill chosen** — its last updated date, and its SKILL.md, the whole file, front matter
    included.
 
+## The JetBrains Air brand mark
+
+[jetbrains-air-branding.mp4](jetbrains-air-branding.mp4) — 24 s, no sound, captions in the frame;
+the `repository-and-filter` case against `JetBrains/kotlin`, showing the **JetBrains Air** brand
+mark now in the top bar, left of the field, on every screen:
+
+1. `github.com/JetBrains/kotlin` scanned: its 7 skills, in groups.
+2. The filter, on the skills: `gradle` narrows it to `4 of 7`.
+3. A skill chosen: its SKILL.md.
+
 ## The back button
 
 [back-button.mp4](back-button.mp4) — 37 s, no sound, captions in the frame; the same server and

@@ -131,18 +131,20 @@ test('the page: a field for the repository and a Scan button', async () => {
 const ALL = ['review', 'review', 'code-style', 'commits', 'deploy', 'release-checklist'];
 
 // Layout is checked on the HTML and CSS the server serves: the DOM below has no stylesheet.
-test('the top bar: the scan field on the left, the filter on the right, outside the list that scrolls', async () => {
+test('the top bar: the JetBrains Air brand mark, the scan field, then the filter on the right, outside the list that scrolls', async () => {
   const { body } = await get('/');
   const header = /<header>([\s\S]*?)<\/header>/.exec(body)?.[1] ?? '';
-  // In the header, the scan form first, then the filter: left, then right.
+  // In the header, the brand mark first, then the scan form, then the filter.
+  assert.match(header, /class="brand"[^>]*>.*JetBrains Air/s);
   assert.ok(header.includes('<form id="scan">'), 'the scan form is in the top bar');
   assert.ok(header.includes('<input id="filter"'), 'the filter is in the top bar');
-  assert.ok(header.indexOf('<form id="scan">') < header.indexOf('<div id="search">'), 'the scan field comes first');
+  assert.ok(header.indexOf('class="brand"') < header.indexOf('<form id="scan">'), 'the brand mark comes first');
+  assert.ok(header.indexOf('<form id="scan">') < header.indexOf('<div id="search">'), 'the scan field comes next');
   // Not inside <main>, whose panels scroll: the filter stays on screen while the list scrolls.
   const main = /<main>([\s\S]*?)<\/main>/.exec(body)?.[1] ?? '';
   assert.doesNotMatch(main, /id="(filter|search|repo)"/);
   const [, css] = /<style>([\s\S]*?)<\/style>/.exec(body) ?? [];
-  assert.match(css ?? '', /header\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*2fr 1fr/);
+  assert.match(css ?? '', /header\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*auto 2fr 1fr/);
   assert.match(css ?? '', /#list, #file\s*\{[^}]*overflow:\s*auto/);
 });
 
